@@ -28,3 +28,9 @@ def generate_idempotency_key(prefix: str, entity_id: str, action: str) -> str:
     if not isinstance(prefix, str) or not isinstance(entity_id, str) or not isinstance(action, str):
         raise TypeError("All arguments must be strings")
     return f"{prefix}-{entity_id}-{action}"
+
+
+# --- stage: calculate_refund_amount ---
+@helper("Returns the allowable refund amount in cents, clamped between 0 and total charged cents.")
+def calculate_refund_amount(charged_cents: int, refund_requested_cents: int) -> int:
+    return max(0, min(charged_cents, refund_requested_cents))
